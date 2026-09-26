@@ -1,0 +1,19 @@
+# Keep the build context small and free of secrets
+.git
+.github
+node_modules
+npm-debug.log*
+.env
+.env.*
+test
+docs
+coverage
+sbom
+*.md
+Dockerfile
+.dockerignore
+compose.yaml
+docker-bake.hcl
+Makefile
+scripts
+cosign.*
