@@ -1,16 +1,17 @@
 # syntax=docker/dockerfile:1
 
-# Base pinned by digest: the tag is kept for humans, the digest is what gets
+# Docker Hardened Images (dhi.io, requires `docker login dhi.io`).
+# Bases pinned by digest: the tag is kept for humans, the digest is what gets
 # pulled. Bump it on purpose (Dependabot/Renovate), never by accident.
 
-# ---- deps: install production dependencies only ----
-FROM node:24-slim@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8 AS deps
+# ---- deps: -dev variant has a shell and npm, runs as root ----
+FROM dhi.io/node:24-dev@sha256:d84925dc42465d8b72583a59c1b80a9b213423085d1bbaa8f67cf1d4cb1b2ada AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./
-RUN npm ci --omit=dev && npm cache clean --force
+RUN npm ci --omit=dev --ignore-scripts && npm cache clean --force
 
-# ---- runtime ----
-FROM node:24-slim@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8 AS runtime
+# ---- runtime: no shell, no npm, non-root (uid 1000) by default ----
+FROM dhi.io/node:24@sha256:f7e65eb7a845b59e20d70df0e509cb7af84ce0249d5ba050916905025085eb68 AS runtime
 ENV NODE_ENV=production \
     PORT=3000
 WORKDIR /app
@@ -21,10 +22,11 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY package.json ./
 COPY src ./src
 
-# Unprivileged user shipped with the official node images (uid 1000)
+# Already the image default; stated explicitly so scanners and reviewers see it
 USER node
 
 EXPOSE 3000
+# Exec form is mandatory here: there is no /bin/sh to run a shell-form command
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
   CMD ["node", "src/healthcheck.js"]
 CMD ["node", "src/server.js"]
