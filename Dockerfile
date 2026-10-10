@@ -22,8 +22,9 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY package.json ./
 COPY src ./src
 
-# Already the image default; stated explicitly so scanners and reviewers see it
-USER node
+# Already the image default (node, uid 1000). Numeric on purpose: Kubernetes
+# runAsNonRoot can only verify a numeric UID.
+USER 1000:1000
 
 EXPOSE 3000
 # Exec form is mandatory here: there is no /bin/sh to run a shell-form command
