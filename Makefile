@@ -5,7 +5,7 @@ SBOM_DIR := sbom
 
 export REGISTRY TAG
 
-.PHONY: help test lint build registry push-local attestations sbom scan clean
+.PHONY: help test lint build registry push-local attestations sbom scan sign verify clean
 
 help: ## Show targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-14s %s\n", $$1, $$2}'
@@ -38,6 +38,12 @@ sbom: ## Export SBOMs to ./sbom (BuildKit SPDX + Trivy CycloneDX)
 
 scan: ## Vulnerability scan of the pushed image
 	trivy image --quiet --severity HIGH,CRITICAL $(IMAGE)
+
+sign: ## Sign the pushed image by digest (local key, no Rekor)
+	scripts/sign.sh $(IMAGE)
+
+verify: ## Verify the signature with cosign.pub
+	scripts/verify.sh $(IMAGE)
 
 clean: ## Remove generated SBOMs
 	rm -rf $(SBOM_DIR)
