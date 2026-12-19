@@ -1,4 +1,13 @@
 version: 2
+
+# Dependabot does not read Actions secrets: these come from the Dependabot secrets store
+registries:
+  dhi:
+    type: docker-registry
+    url: dhi.io
+    username: ${{secrets.DHI_USERNAME}}
+    password: ${{secrets.DHI_TOKEN}}
+
 updates:
   - package-ecosystem: npm
     directory: /
@@ -11,6 +20,7 @@ updates:
   # Bumps the digests pinned in the Dockerfile FROM lines
   - package-ecosystem: docker
     directory: /
+    registries: [dhi]
     schedule:
       interval: weekly
 
