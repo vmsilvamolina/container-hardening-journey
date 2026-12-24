@@ -42,6 +42,8 @@ Lo que muestra la tabla:
 - **Paso 5** elimina los HIGH/CRITICAL y la shell.
 - **Pasos 6 a 8** no cambian la imagen: agregan **verificabilidad** y **automatización**.
 
+> La tabla mide los tags, que quedan fijos en Node 24. Después del paso 8, Dependabot propuso el salto a `dhi.io/node:26` (PR #1) y se mergeó con el CI en verde: HEAD ya usa Node 26. Es el paso 8 funcionando.
+
 ## Requisitos
 
 - Docker con buildx. Para las attestations hace falta el containerd image store o hacer push a un registry.
