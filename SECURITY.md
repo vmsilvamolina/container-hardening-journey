@@ -6,7 +6,7 @@ Solo se mantiene la rama `main`. La imagen se reconstruye semanalmente con las b
 
 ## Reportar una vulnerabilidad
 
-**No abras un issue público.** Usá *Private vulnerability reporting* del repositorio (Security → Report a vulnerability) o escribí al mantenedor.
+**No abras un issue público.** Usá *Private vulnerability reporting* del repositorio: <https://github.com/vmsilvamolina/container-hardening-journey/security/advisories/new> (Security → Report a vulnerability).
 
 Incluí:
 
