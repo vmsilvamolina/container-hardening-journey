@@ -1,5 +1,8 @@
 # hardening-journey
 
+[![security](https://github.com/vmsilvamolina/container-hardening-journey/actions/workflows/security.yml/badge.svg)](https://github.com/vmsilvamolina/container-hardening-journey/actions/workflows/security.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/vmsilvamolina/container-hardening-journey/badge)](https://scorecard.dev/viewer/?uri=github.com/vmsilvamolina/container-hardening-journey)
+
 API mínima en Node.js + Express que se usa para mostrar, **paso a paso y con un commit por paso**, cómo endurecer una imagen de contenedor: desde un Dockerfile naive hasta una imagen hardened, con SBOM, firmada y con CI de seguridad.
 
 Material para el curso de DevOps (módulo de containers / DevSecOps). Toma ideas de lo que vienen publicando varios Docker Captains: Mohammad-Ali A'râbi (*Docker Commandos*, *Docker Security Dispatch*), Vladimir Mikhalev (*de Scout D a Scorecard 7.8*) y Bret Fisher (*silent rebuilds*).

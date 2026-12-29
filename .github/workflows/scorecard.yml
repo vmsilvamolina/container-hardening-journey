@@ -28,9 +28,9 @@ jobs:
         with:
           results_file: scorecard.sarif
           results_format: sarif
-          # true publishes the result to the public Scorecard API (badge).
-          # Kept false: this repo is a lab.
-          publish_results: false
+          # Publishes the result to the public Scorecard API, which backs the README badge.
+          # Requires: no write perms at workflow level and only approved actions in this job.
+          publish_results: true
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
