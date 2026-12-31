@@ -5,13 +5,13 @@
 # pulled. Bump it on purpose (Dependabot/Renovate), never by accident.
 
 # ---- deps: -dev variant has a shell and npm, runs as root ----
-FROM dhi.io/node:26-dev@sha256:ccd41e196d97e7240b33b7c1cb99ffa239da64172c71170637927d558893725f AS deps
+FROM dhi.io/node:26-dev@sha256:fbc0bce3d04ff9ae11a31c19359d919344a10264ddf2f249c705f51b6398a806 AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev --ignore-scripts && npm cache clean --force
 
 # ---- runtime: no shell, no npm, non-root (uid 1000) by default ----
-FROM dhi.io/node:26@sha256:87cb15582899ad05dd4b3bccfffbbe6e95df242a97b4df87ffd41c19048633b5 AS runtime
+FROM dhi.io/node:26@sha256:b1ccd655383121a22864503a1955176da45e0c674ccf47e7e9cc4a29bf264860 AS runtime
 ENV NODE_ENV=production \
     PORT=3000
 WORKDIR /app
